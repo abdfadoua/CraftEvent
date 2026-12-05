@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Locations & Commandes — CraftEvent{% endblock %}
+
+{% block body %}
+<section class="bg-sand py-5 mb-5">
+    <div class="container animate-fade-up">
+        <span class="text-terracotta fw-semibold text-uppercase small">Suivi des réservations</span>
+        <h1 class="display-5 fw-bold mb-1">{{ is_granted('ROLE_ADMIN') ? 'Toutes les Locations' : 'Mes Locations' }}</h1>
+        <p class="text-muted mb-0">Consultez l'historique et le statut de vos réservations de matériel et kits créatifs.</p>
+    </div>
+</section>
+
+<div class="container pb-5">
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-sand">
+                    <tr>
+                        <th class="ps-4 py-3">Référence</th>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <th class="py-3">Client</th>
+                        {% endif %}
+                        <th class="py-3">Période de location</th>
+                        <th class="py-3">Montant Total</th>
+                        <th class="py-3">Statut</th>
+                        <th class="text-end pe-4 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-terracotta">{{ order.reference }}</td>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <td>{{ order.client.prenom }} {{ order.client.nom }}</td>
+                            {% endif %}
+                            <td>
+                                <i class="bi bi-calendar3 me-1 text-muted"></i>
+                                Du <strong>{{ order.dateDebut|date('d/m/Y') }}</strong> au <strong>{{ order.dateFin|date('d/m/Y') }}</strong>
+                            </td>
+                            <td class="fw-bold">{{ order.montantTotal|number_format(2, '.', ' ') }} DT</td>
+                            <td>
+                                {% set badgeClass = order.statut == 'CONFIRMEE' ? 'badge-sage' : (order.statut == 'ANNULEE' ? 'bg-danger' : 'bg-secondary') %}
+                                <span class="badge {{ badgeClass }} rounded-pill px-3 py-2">{{ order.statut }}</span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="{{ path('app_order_show', {'id': order.id}) }}" class="btn btn-outline-craft btn-sm rounded-pill px-3">
+                                    Détails
+                                </a>
+                                {% if is_granted('ROLE_ADMIN') %}
+                                    <a href="{{ path('app_order_edit', {'id': order.id}) }}" class="btn btn-outline-secondary btn-sm rounded-circle ms-1">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="bi bi-bag-x fs-1 d-block mb-2 text-terracotta"></i>
+                                Aucune réservation enregistrée pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

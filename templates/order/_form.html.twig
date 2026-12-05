@@ -1,0 +1,51 @@
+{{ form_start(form) }}
+    <div class="row g-3 mb-3">
+        <div class="col-md-5">
+            {{ form_label(form.reference, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.reference, {'attr': {'class': 'form-control bg-light fw-bold text-terracotta'}}) }}
+            {{ form_errors(form.reference) }}
+        </div>
+        <div class="col-md-7">
+            {{ form_label(form.statut, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.statut, {'attr': {'class': 'form-select border-2'}}) }}
+            {{ form_errors(form.statut) }}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.client, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+        {{ form_widget(form.client, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.client) }}
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            {{ form_label(form.dateDebut, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.dateDebut) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.dateFin, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.dateFin) }}
+        </div>
+    </div>
+
+    <div class="mb-4">
+        {{ form_label(form.montantTotal, null, {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+        <div class="input-group">
+            {{ form_widget(form.montantTotal, {'attr': {'class': 'form-control fw-bold'}}) }}
+            <span class="input-group-text bg-sand fw-semibold">DT</span>
+        </div>
+        {{ form_errors(form.montantTotal) }}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+        <a href="{{ path('app_order_index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-arrow-left me-1"></i> Retour
+        </a>
+        <button class="btn btn-craft rounded-pill px-5 py-2 fw-semibold shadow-sm">
+            <i class="bi bi-check2-circle me-1"></i> {{ button_label|default('Enregistrer') }}
+        </button>
+    </div>
+{{ form_end(form) }}

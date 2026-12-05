@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CraftEvent — Ateliers Créatifs & Location Événementielle{% endblock %}</title>
+
+    {# Bootstrap 5.3 CSS & Bootstrap Icons #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    {# Polices élégantes Google Fonts : Playfair Display (titres) + Plus Jakarta Sans (texte) #}
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Palette de couleurs Handmade & Créativité */
+        :root {
+            --craft-bg: #FAF7F2;          /* Crème lin doux */
+            --craft-terracotta: #C86D51;  /* Terre cuite chaleureuse */
+            --craft-terracotta-dark: #A8553C;
+            --craft-sage: #6B8E78;        /* Vert sauge naturel */
+            --craft-sand: #EFE8DD;        /* Sable clair pour les sections */
+            --craft-dark: #2C2A29;        /* Charbon doux */
+        }
+
+        body {
+            background-color: var(--craft-bg);
+            color: var(--craft-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Boutons personnalisés sur la base Bootstrap */
+        .btn-craft {
+            background-color: var(--craft-terracotta);
+            border-color: var(--craft-terracotta);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+        .btn-craft:hover {
+            background-color: var(--craft-terracotta-dark);
+            border-color: var(--craft-terracotta-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(200, 109, 81, 0.3);
+        }
+
+        .btn-outline-craft {
+            border-color: var(--craft-terracotta);
+            color: var(--craft-terracotta);
+            transition: all 0.3s ease;
+        }
+        .btn-outline-craft:hover {
+            background-color: var(--craft-terracotta);
+            color: #fff;
+        }
+
+        .bg-sand {
+            background-color: var(--craft-sand);
+        }
+
+        .text-terracotta {
+            color: var(--craft-terracotta);
+        }
+
+        .badge-sage {
+            background-color: var(--craft-sage);
+            color: #fff;
+        }
+
+        /* Animations douces sur les cartes */
+        .craft-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .craft-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(44, 42, 41, 0.1) !important;
+        }
+        .craft-card img {
+            transition: transform 0.5s ease;
+        }
+        .craft-card:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Animation d'apparition fluide au chargement */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    {# Barre de navigation élégante #}
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold text-terracotta" href="{{ path('app_home') }}">
+                <i class="bi bi-palette2 me-2"></i>CraftEvent
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{{ path('app_home') }}">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{{ path('app_product_index') }}">Catalogue & Kits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-medium" href="{{ path('app_artisan_index') }}">Nos Artisans</a>
+                    </li>
+                    {% if app.user %}
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium" href="{{ path('app_order_index') }}">Mes Locations</a>
+                        </li>
+                    {% endif %}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold text-terracotta" href="#" role="button" data-bs-toggle="dropdown">
+                                Administration
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow">
+                                <li><a class="dropdown-item" href="{{ path('app_category_index') }}">Catégories</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_user_index') }}">Utilisateurs & Rôles</a></li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    {% if app.user %}
+                        <span class="small text-muted me-2">
+                            <i class="bi bi-person-circle me-1"></i>{{ app.user.prenom }}
+                        </span>
+                        <a href="{{ path('app_logout') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                            Déconnexion
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="btn btn-link text-dark text-decoration-none fw-medium">
+                            Connexion
+                        </a>
+                        <a href="{{ path('app_register') }}" class="btn btn-craft rounded-pill px-4">
+                            Rejoindre
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {# Affichage des alertes (succès, erreur...) #}
+    <div class="container mt-3">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }} alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    {# Contenu principal de chaque page #}
+    <main class="flex-grow-1">
+        {% block body %}{% endblock %}
+    </main>
+
+    {# Pied de page sobre et chaleureux #}
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <h4 class="text-white mb-3"><i class="bi bi-palette2 me-2 text-terracotta"></i>CraftEvent</h4>
+                    <p class="text-secondary small">
+                        La plateforme dédiée aux ateliers d'artisanat authentiques et à la location de matériel événementiel créatif.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-uppercase fw-bold mb-3">Navigation</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="{{ path('app_home') }}" class="text-secondary text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="{{ path('app_product_index') }}" class="text-secondary text-decoration-none">Catalogue</a></li>
+                        <li class="mb-2"><a href="{{ path('app_artisan_index') }}" class="text-secondary text-decoration-none">Artisans Partenaires</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="text-uppercase fw-bold mb-3">Contact</h6>
+                    <p class="text-secondary small mb-1"><i class="bi bi-geo-alt me-2"></i>Tunisie — Ateliers & Événements</p>
+                    <p class="text-secondary small"><i class="bi bi-envelope me-2"></i>contact@craftevent.tn</p>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center text-secondary small mb-0">© {{ "now"|date("Y") }} CraftEvent — Projet Cycle Ingénieur</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

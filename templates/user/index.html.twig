@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Utilisateurs — CraftEvent{% endblock %}
+
+{% block body %}
+<div class="container py-5 animate-fade-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="text-terracotta fw-semibold text-uppercase small">Administration</span>
+            <h1 class="fw-bold mb-0">Utilisateurs & Rôles</h1>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-sand">
+                <tr>
+                    <th class="ps-4 py-3">Nom complet</th>
+                    <th class="py-3">E-mail</th>
+                    <th class="py-3">Téléphone</th>
+                    <th class="py-3">Rôles</th>
+                    <th class="text-end pe-4 py-3">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td class="ps-4 fw-bold">{{ user.prenom }} {{ user.nom }}</td>
+                        <td>{{ user.email }}</td>
+                        <td class="text-muted">{{ user.telephone ?? '-' }}</td>
+                        <td>
+                            {% for role in user.roles %}
+                                <span class="badge {{ role == 'ROLE_ADMIN' ? 'bg-dark' : (role == 'ROLE_ARTISAN' ? 'badge-sage' : 'bg-secondary') }} rounded-pill">
+                                    {{ role }}
+                                </span>
+                            {% endfor %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="{{ path('app_user_edit', {'id': user.id}) }}" class="btn btn-outline-craft btn-sm rounded-pill px-3">Gérer</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

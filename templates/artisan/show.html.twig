@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ artisan.nomEntreprise }} — CraftEvent{% endblock %}
+
+{% block body %}
+<div class="container py-5 animate-fade-up">
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-5">
+        <div class="bg-sand p-4 p-md-5">
+            <div class="row align-items-center g-4">
+                <div class="col-md-3 text-center">
+                    <img src="{{ artisan.photo ? asset('uploads/' ~ artisan.photo) : 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80' }}"
+                         class="rounded-circle object-fit-cover shadow" style="width: 150px; height: 150px;" alt="{{ artisan.nomEntreprise }}">
+                </div>
+                <div class="col-md-9">
+                    <span class="badge badge-sage rounded-pill px-3 py-2 mb-2">{{ artisan.specialite }}</span>
+                    <h1 class="fw-bold mb-2">{{ artisan.nomEntreprise }}</h1>
+                    <p class="text-muted mb-3">
+                        <i class="bi bi-geo-alt-fill text-terracotta me-1"></i>{{ artisan.ville }}  | 
+                        <i class="bi bi-telephone-fill text-terracotta me-1"></i>{{ artisan.telephone }}  | 
+                        <i class="bi bi-envelope-fill text-terracotta me-1"></i>{{ artisan.email }}
+                    </p>
+                    <p class="mb-0 lh-lg">{{ artisan.bio|nl2br }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-4">Créations & Kits proposés par cet artisan</h3>
+    <div class="row g-4 mb-4">
+        {% for product in artisan.products %}
+            <div class="col-md-4">
+                <div class="card craft-card bg-white h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column p-4">
+                        <span class="small text-terracotta fw-semibold mb-1">{{ product.type == 'KIT_ATELIER' ? 'Kit Atelier' : 'Matériel' }}</span>
+                        <h5 class="fw-bold">{{ product.nom }}</h5>
+                        <p class="text-muted small flex-grow-1">{{ product.description|slice(0, 90) }}...</p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span class="fw-bold text-dark">{{ product.prixJournalier }} DT / jour</span>
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-craft btn-sm rounded-pill px-3">Voir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <p class="text-muted">Cet artisan n'a pas encore publié de produits ou kits.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center pt-3">
+        <a href="{{ path('app_artisan_index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-arrow-left me-1"></i> Retour aux artisans
+        </a>
+        {% if is_granted('ROLE_ADMIN') %}
+            <div class="d-flex gap-2">
+                <a href="{{ path('app_artisan_edit', {'id': artisan.id}) }}" class="btn btn-outline-craft rounded-pill px-4">Modifier</a>
+                {{ include('artisan/_delete_form.html.twig') }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

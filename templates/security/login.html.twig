@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion — CraftEvent{% endblock %}
+
+{% block body %}
+<div class="container py-5 animate-fade-up">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    {# Colonne gauche : Image d'ambiance artisanale #}
+                    <div class="col-md-5 d-none d-md-block position-relative">
+                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=80"
+                             class="w-100 h-100 object-fit-cover" alt="Atelier créatif">
+                        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-end p-4 text-white"
+                             style="background: linear-gradient(to top, rgba(44,42,41,0.85), transparent);">
+                            <h4 class="fw-bold mb-1">Bon retour parmi nous</h4>
+                            <p class="small text-light mb-0">Retrouvez vos réservations d'ateliers et votre matériel événementiel.</p>
+                        </div>
+                    </div>
+
+                    {# Colonne droite : Formulaire de connexion #}
+                    <div class="col-md-7 bg-white p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <span class="badge bg-sand text-terracotta rounded-pill px-3 py-2 mb-2">Espace Membre</span>
+                            <h2 class="fw-bold">Se connecter</h2>
+                            <p class="text-muted small">Entrez vos identifiants pour accéder à votre compte CraftEvent</p>
+                        </div>
+
+                        {% if error %}
+                            <div class="alert alert-danger rounded-3 small">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                {{ error.messageKey|trans(error.messageData, 'security') }}
+                            </div>
+                        {% endif %}
+
+                        {% if app.user %}
+                            <div class="alert alert-info rounded-3 small">
+                                Vous êtes déjà connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.
+                                <a href="{{ path('app_logout') }}" class="alert-link">Se déconnecter</a>
+                            </div>
+                        {% endif %}
+
+                        <form method="post">
+                            <div class="mb-3">
+                                <label for="inputEmail" class="form-label fw-medium small">Adresse e-mail</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail"
+                                           class="form-control border-start-0 ps-0" placeholder="exemple@email.com"
+                                           autocomplete="email" required autofocus>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="inputPassword" class="form-label fw-medium small">Mot de passe</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                    <input type="password" name="password" id="inputPassword"
+                                           class="form-control border-start-0 ps-0" placeholder="••••••••"
+                                           autocomplete="current-password" required>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                            <button class="btn btn-craft w-100 py-2 rounded-pill fw-semibold mb-3" type="submit">
+                                Connexion <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+
+                            <p class="text-center text-muted small mb-0">
+                                Pas encore de compte ?
+                                <a href="{{ path('app_register') }}" class="text-terracotta fw-semibold text-decoration-none">
+                                    Créer un compte gratuitement
+                                </a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

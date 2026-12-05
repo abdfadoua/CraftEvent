@@ -1,0 +1,209 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CraftEvent — L'art du fait-main & vos événements créatifs{% endblock %}
+
+{% block body %}
+
+{# 1. SECTION HERO (Bannière vitrine avec Carrousel Bootstrap animé) #}
+<section class="container my-4 animate-fade-up">
+    <div id="heroCarousel" class="carousel slide carousel-fade rounded-4 overflow-hidden shadow" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+            {# Slide 1 : Poterie & Céramique #}
+            <div class="carousel-item active" data-bs-interval="4500">
+                <div class="position-relative" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1400&q=80"
+                         class="w-100 h-100 object-fit-cover" alt="Atelier poterie">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to right, rgba(44,42,41,0.8), rgba(44,42,41,0.2));"></div>
+                    <div class="carousel-caption text-start top-50 translate-middle-y container">
+                        <span class="badge badge-sage rounded-pill px-3 py-2 mb-3">Savoir-faire & Créativité</span>
+                        <h1 class="display-4 fw-bold text-white mb-3">Donnez vie à vos événements avec l'artisanat</h1>
+                        <p class="lead text-light mb-4 col-md-7">
+                            Réservez des kits d'ateliers créatifs clés en main ou louez du matériel événementiel authentique façonné par nos artisans.
+                        </p>
+                        <a href="{{ path('app_product_index') }}" class="btn btn-craft btn-lg rounded-pill px-4 me-2">
+                            Explorer le catalogue
+                        </a>
+                        <a href="{{ path('app_artisan_index') }}" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                            Découvrir nos artisans
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {# Slide 2 : Décoration événementielle #}
+            <div class="carousel-item" data-bs-interval="4500">
+                <div class="position-relative" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80"
+                         class="w-100 h-100 object-fit-cover" alt="Décoration événementielle">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to right, rgba(44,42,41,0.8), rgba(44,42,41,0.2));"></div>
+                    <div class="carousel-caption text-start top-50 translate-middle-y container">
+                        <span class="badge badge-sage rounded-pill px-3 py-2 mb-3">Location Événementielle</span>
+                        <h1 class="display-4 fw-bold text-white mb-3">Mobilier & scénographie sur-mesure</h1>
+                        <p class="lead text-light mb-4 col-md-7">
+                            Vérifiez la disponibilité en temps réel sur vos dates et composez une ambiance chaleureuse et inoubliable.
+                        </p>
+                        <a href="{{ path('app_product_index') }}" class="btn btn-craft btn-lg rounded-pill px-4">
+                            Voir le matériel à louer
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {# Slide 3 : Tissage & Broderie #}
+            <div class="carousel-item" data-bs-interval="4500">
+                <div class="position-relative" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1400&q=80"
+                         class="w-100 h-100 object-fit-cover" alt="Kits créatifs handmade">
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to right, rgba(44,42,41,0.8), rgba(44,42,41,0.2));"></div>
+                    <div class="carousel-caption text-start top-50 translate-middle-y container">
+                        <span class="badge badge-sage rounded-pill px-3 py-2 mb-3">Kits d'Ateliers</span>
+                        <h1 class="display-4 fw-bold text-white mb-3">Animez vos propres ateliers DIY</h1>
+                        <p class="lead text-light mb-4 col-md-7">
+                            Poterie, macramé, peinture sur céramique : tout le matériel nécessaire préparé avec soin.
+                        </p>
+                        <a href="{{ path('app_product_index') }}" class="btn btn-craft btn-lg rounded-pill px-4">
+                            Choisir un kit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 2. SECTION VALEURS (3 piliers avec icônes) #}
+<section class="container py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card craft-card bg-white p-4 h-100 shadow-sm">
+                <div class="rounded-circle bg-sand d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px;">
+                    <i class="bi bi-stars fs-2 text-terracotta"></i>
+                </div>
+                <h5 class="fw-bold">100% Fait-Main & Local</h5>
+                <p class="text-muted small mb-0">
+                    Chaque kit et pièce de décoration est conçu ou sélectionné en collaboration avec des artisans passionnés.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card craft-card bg-white p-4 h-100 shadow-sm">
+                <div class="rounded-circle bg-sand d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px;">
+                    <i class="bi bi-calendar-check fs-2 text-terracotta"></i>
+                </div>
+                <h5 class="fw-bold">Disponibilité Garantie</h5>
+                <p class="text-muted small mb-0">
+                    Notre système vérifie instantanément les stocks disponibles aux dates exactes de votre événement.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card craft-card bg-white p-4 h-100 shadow-sm">
+                <div class="rounded-circle bg-sand d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 70px; height: 70px;">
+                    <i class="bi bi-box2-heart fs-2 text-terracotta"></i>
+                </div>
+                <h5 class="fw-bold">Kits Clés en Main</h5>
+                <p class="text-muted small mb-0">
+                    Tout est inclus pour réussir vos ateliers créatifs en groupe, en entreprise ou entre amis.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 3. SECTION PRODUITS & KITS EN VEDETTE (Dynamique depuis la base de données) #}
+<section class="bg-sand py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <span class="text-terracotta fw-semibold text-uppercase small">Sélection du moment</span>
+                <h2 class="fw-bold mb-0">Nos Produits & Kits Créatifs</h2>
+            </div>
+            <a href="{{ path('app_product_index') }}" class="btn btn-outline-craft rounded-pill px-4">
+                Tout voir <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for product in featuredProducts %}
+                <div class="col-md-4">
+                    <div class="card craft-card bg-white h-100 shadow-sm">
+                        <div class="overflow-hidden position-relative" style="height: 220px;">
+                            {% if product.image %}
+                                <img src="{{ asset('uploads/' ~ product.image) }}" class="w-100 h-100 object-fit-cover" alt="{{ product.nom }}">
+                            {% else %}
+                                {# Image artistique par défaut si aucune photo n'est encore uploadée #}
+                                <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" class="w-100 h-100 object-fit-cover" alt="{{ product.nom }}">
+                            {% endif %}
+                            <span class="badge {{ product.type == 'KIT_ATELIER' ? 'badge-sage' : 'bg-dark' }} position-absolute top-0 start-0 m-3 rounded-pill px-3">
+                                {{ product.type == 'KIT_ATELIER' ? 'Kit Atelier' : 'Matériel' }}
+                            </span>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <small class="text-muted mb-1">{{ product.category ? product.category.nom : 'Artisanat' }}</small>
+                            <h5 class="card-title fw-bold">{{ product.nom }}</h5>
+                            <p class="card-text text-muted small flex-grow-1">
+                                {{ product.description|slice(0, 95) }}...
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                <span class="fs-5 fw-bold text-terracotta">{{ product.prixJournalier }} DT <small class="fs-6 text-muted fw-normal">/ jour</small></span>
+                                <a href="{{ path('app_product_show', {'id': product.id}) }}" class="btn btn-craft btn-sm rounded-pill px-3">
+                                    Réserver
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="col-12">
+                    <div class="alert alert-light border text-center py-4 rounded-4">
+                        <p class="mb-2">Aucun produit ou kit n'a encore été ajouté dans la base de données.</p>
+                        <a href="{{ path('app_product_new') }}" class="btn btn-craft btn-sm rounded-pill">Ajouter le premier produit</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# 4. SECTION NOS ARTISANS PARTENAIRES #}
+<section class="container py-5">
+    <div class="text-center mb-5">
+        <span class="text-terracotta fw-semibold text-uppercase small">Rencontre</span>
+        <h2 class="fw-bold">Nos Artisans & Créateurs</h2>
+        <p class="text-muted col-md-6 mx-auto">Découvrez les talents locaux qui imaginent et préparent nos ateliers.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        {% for artisan in artisans %}
+            <div class="col-md-4">
+                <div class="card craft-card bg-white text-center p-4 shadow-sm h-100">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80"
+                         class="rounded-circle mx-auto mb-3 object-fit-cover shadow-sm"
+                         style="width: 110px; height: 110px;" alt="{{ artisan.nomEntreprise }}">
+                    <h5 class="fw-bold mb-1">{{ artisan.nomEntreprise }}</h5>
+                    <span class="badge bg-sand text-dark rounded-pill px-3 py-1 mx-auto mb-3">{{ artisan.specialite }}</span>
+                    <p class="text-muted small">{{ artisan.bio ? artisan.bio|slice(0, 100) ~ '...' : 'Artisan partenaire passionné par la transmission de son savoir-faire.' }}</p>
+                    <div class="mt-auto">
+                        <a href="{{ path('app_artisan_show', {'id': artisan.id}) }}" class="btn btn-outline-craft btn-sm rounded-pill px-4">
+                            Voir son profil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-md-6 text-center">
+                <p class="text-muted">Aucun artisan enregistré pour le moment.</p>
+                <a href="{{ path('app_artisan_new') }}" class="btn btn-outline-craft btn-sm rounded-pill">Ajouter un artisan</a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

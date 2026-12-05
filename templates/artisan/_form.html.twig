@@ -1,0 +1,34 @@
+{{ form_start(form) }}
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            {{ form_label(form.nomEntreprise, 'Nom de l\'atelier / entreprise', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.nomEntreprise, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.specialite, 'Spécialité artisanale', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.specialite, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Céramique, Macramé, Bois...'}}) }}
+        </div>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            {{ form_label(form.ville, 'Ville', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.ville, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <div class="col-md-4">
+            {{ form_label(form.telephone, 'Téléphone', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.telephone, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <div class="col-md-4">
+            {{ form_label(form.email, 'E-mail', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+        </div>
+    </div>
+    <div class="mb-3">
+        {{ form_label(form.bio, 'Biographie & Savoir-faire', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+        {{ form_widget(form.bio, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+    </div>
+    <div class="d-flex justify-content-between pt-3 border-top">
+        <a href="{{ path('app_artisan_index') }}" class="btn btn-outline-secondary rounded-pill px-4">Annuler</a>
+        <button class="btn btn-craft rounded-pill px-5 fw-semibold">{{ button_label|default('Enregistrer') }}</button>
+    </div>
+{{ form_end(form) }}

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos Artisans Partenaires — CraftEvent{% endblock %}
+
+{% block body %}
+<section class="bg-sand py-5 mb-5">
+    <div class="container animate-fade-up">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="text-terracotta fw-semibold text-uppercase small">Savoir-faire local</span>
+                <h1 class="display-5 fw-bold mb-1">Nos Artisans & Créateurs</h1>
+                <p class="text-muted mb-0">Rencontrez les talents qui façonnent nos kits créatifs et notre matériel événementiel.</p>
+            </div>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_artisan_new') }}" class="btn btn-craft rounded-pill px-4 py-2 shadow-sm">
+                    <i class="bi bi-plus-lg me-1"></i> Nouvel Artisan
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        {% for artisan in artisans %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card craft-card bg-white h-100 shadow-sm text-center p-4">
+                    <div class="mb-3">
+                        {% if artisan.photo %}
+                            <img src="{{ asset('uploads/' ~ artisan.photo) }}" class="rounded-circle object-fit-cover shadow-sm" style="width: 110px; height: 110px;" alt="{{ artisan.nomEntreprise }}">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80" class="rounded-circle object-fit-cover shadow-sm" style="width: 110px; height: 110px;" alt="{{ artisan.nomEntreprise }}">
+                        {% endif %}
+                    </div>
+
+                    <h4 class="fw-bold mb-1">{{ artisan.nomEntreprise }}</h4>
+                    <span class="badge badge-sage rounded-pill px-3 py-1 mx-auto mb-2">{{ artisan.specialite }}</span>
+                    <p class="small text-muted mb-3"><i class="bi bi-geo-alt text-terracotta me-1"></i>{{ artisan.ville }}</p>
+
+                    <p class="text-muted small flex-grow-1">
+                        {{ artisan.bio ? (artisan.bio|length > 110 ? artisan.bio|slice(0, 110) ~ '...' : artisan.bio) : 'Artisan partenaire spécialisé dans la création fait-main.' }}
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-2 pt-3 border-top">
+                        <a href="{{ path('app_artisan_show', {'id': artisan.id}) }}" class="btn btn-outline-craft btn-sm rounded-pill px-4">
+                            Découvrir son atelier
+                        </a>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('app_artisan_edit', {'id': artisan.id}) }}" class="btn btn-outline-secondary btn-sm rounded-circle" title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-light border text-center py-5 rounded-4">
+                    <p class="mb-0 text-muted">Aucun artisan enregistré pour le moment.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

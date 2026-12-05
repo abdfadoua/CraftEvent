@@ -1,0 +1,63 @@
+{{ form_start(form) }}
+    <div class="row g-3 mb-3">
+        <div class="col-md-8">
+            {{ form_label(form.nom, 'Nom du produit ou du kit', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Kit Atelier Poterie & Argile'}}) }}
+            {{ form_errors(form.nom) }}
+        </div>
+        <div class="col-md-4">
+            {{ form_label(form.type, 'Type d\'article', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.type, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.type) }}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            {{ form_label(form.category, 'Catégorie', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.category, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.category) }}
+        </div>
+        <div class="col-md-6">
+            {{ form_label(form.artisan, 'Artisan partenaire (optionnel)', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.artisan, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.artisan) }}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-4">
+            {{ form_label(form.prixJournalier, 'Prix par jour (DT)', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            <div class="input-group">
+                {{ form_widget(form.prixJournalier, {'attr': {'class': 'form-control', 'placeholder': '0.00'}}) }}
+                <span class="input-group-text bg-light">DT</span>
+            </div>
+            {{ form_errors(form.prixJournalier) }}
+        </div>
+        <div class="col-md-4">
+            {{ form_label(form.stockTotal, 'Stock disponible', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.stockTotal, {'attr': {'class': 'form-control', 'placeholder': 'Ex: 10'}}) }}
+            {{ form_errors(form.stockTotal) }}
+        </div>
+<div class="col-md-4">
+            {{ form_label(form.imageFile, 'Photo réelle (JPG/PNG)', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+            {{ form_widget(form.imageFile, {'attr': {'class': 'form-control', 'accept': 'image/*'}}) }}
+            {{ form_errors(form.imageFile) }}
+        </div>
+    </div>
+
+    <div class="mb-4">
+        {{ form_label(form.description, 'Description détaillée', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
+        {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+        {{ form_errors(form.description) }}
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+        <a href="{{ path('app_product_index') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            Annuler
+        </a>
+        <button class="btn btn-craft rounded-pill px-5 py-2 fw-semibold shadow-sm">
+            <i class="bi bi-check2-circle me-1"></i> {{ button_label|default('Enregistrer') }}
+        </button>
+    </div>
+{{ form_end(form) }}

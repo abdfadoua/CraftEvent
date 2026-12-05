@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.nom }} - CraftEvent{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <span class="badge bg-info text-dark mb-2">{{ product.type == 'KIT_ATELIER' ? 'Kit Atelier' : 'Matériel Événementiel' }}</span>
+                <span class="badge bg-secondary mb-2">{{ product.category ? product.category.nom : '' }}</span>
+                <h2>{{ product.nom }}</h2>
+                {% if product.artisan %}
+                    <p class="text-muted">Proposé par l'artisan : <strong>{{ product.artisan.nomEntreprise }}</strong> ({{ product.artisan.ville }})</p>
+                {% endif %}
+                <hr>
+                <p>{{ product.description }}</p>
+                <h4 class="text-primary mt-3">{{ product.prixJournalier }} DT / jour</h4>
+                <p class="text-muted">Stock total disponible dans le catalogue : {{ product.stockTotal }}</p>
+            </div>
+        </div>
+        <a href="{{ path('app_product_index') }}" class="btn btn-outline-secondary">Retour au catalogue</a>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm border-primary">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Réserver ce produit / kit</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{{ path('app_product_reserver', {'id': product.id}) }}">
+                    <div class="mb-3">
+                        <label for="date_debut" class="form-label">Date de début</label>
+                        <input type="date" id="date_debut" name="date_debut" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="date_fin" class="form-label">Date de fin</label>
+                        <input type="date" id="date_fin" name="date_fin" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantite" class="form-label">Quantité souhaitée</label>
+                        <input type="number" id="quantite" name="quantite" class="form-control" value="1" min="1" max="{{ product.stockTotal }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Vérifier la disponibilité et louer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

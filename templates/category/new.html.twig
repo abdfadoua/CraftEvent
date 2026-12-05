@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Catégorie — CraftEvent{% endblock %}
+
+{% block body %}
+<div class="container py-5 animate-fade-up">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-lg rounded-4 bg-white overflow-hidden">
+                <div class="card-header bg-sand border-0 p-4">
+                    <span class="badge badge-sage rounded-pill px-3 py-1 mb-2">Catalogue</span>
+                    <h2 class="fw-bold mb-0">Nouvelle Catégorie</h2>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    {{ include('category/_form.html.twig', {'button_label': 'Créer la catégorie'}) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
