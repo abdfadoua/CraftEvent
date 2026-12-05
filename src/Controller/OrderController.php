@@ -14,11 +14,24 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/order')]
 final class OrderController extends AbstractController
 {
-    #[Route(name: 'app_order_index', methods: ['GET'])]
+#[Route('/', name: 'app_order_index', methods: ['GET'])]
     public function index(OrderRepository $orderRepository): Response
     {
+        $user = $this->getUser();
+
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        // L'admin voit toutes les locations, les autres voient uniquement les leurs
+        if ($this->isGranted('ROLE_ADMIN')) {
+            $orders = $orderRepository->findBy([], ['id' => 'DESC']);
+        } else {
+            $orders = $orderRepository->findBy(['client' => $user], ['id' => 'DESC']);
+        }
+
         return $this->render('order/index.html.twig', [
-            'orders' => $orderRepository->findAll(),
+            'orders' => $orders,
         ]);
     }
 

@@ -1,50 +1,174 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ product.nom }} - CraftEvent{% endblock %}
+{% block title %}{{ product.nom }} — CraftEvent{% endblock %}
 
 {% block body %}
-<div class="row">
-    <div class="col-md-7">
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <span class="badge bg-info text-dark mb-2">{{ product.type == 'KIT_ATELIER' ? 'Kit Atelier' : 'Matériel Événementiel' }}</span>
-                <span class="badge bg-secondary mb-2">{{ product.category ? product.category.nom : '' }}</span>
-                <h2>{{ product.nom }}</h2>
+<div class="container py-5 animate-fade-up">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="text-decoration-none text-terracotta">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_product_index') }}" class="text-decoration-none text-terracotta">Catalogue</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.nom }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        {# Colonne Visuel & Description #}
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-4">
+                <div style="height: 430px;">
+                    {% if product.image %}
+                        <img src="{{ product.image starts with 'http' ? product.image : asset('uploads/' ~ product.image) }}" class="w-100 h-100 object-fit-cover" alt="{{ product.nom }}">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" class="w-100 h-100 object-fit-cover" alt="{{ product.nom }}">
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h4 class="fw-bold mb-3">Description & Détails artisanaux</h4>
+                <p class="text-muted lh-lg mb-4">{{ product.description ?: 'Pièce artisanale sélectionnée avec soin pour sublimer vos événements et ateliers créatifs.' }}</p>
+
                 {% if product.artisan %}
-                    <p class="text-muted">Proposé par l'artisan : <strong>{{ product.artisan.nomEntreprise }}</strong> ({{ product.artisan.ville }})</p>
+                    <div class="p-3 bg-sand rounded-3 d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="small text-uppercase text-muted d-block">Créé par l'atelier partenaire</span>
+                            <strong class="text-terracotta">{{ product.artisan.nomEntreprise }}</strong>
+                            <span class="text-muted small ms-2">({{ product.artisan.specialite }})</span>
+                        </div>
+                        <a href="{{ path('app_artisan_show', {'id': product.artisan.id}) }}" class="btn btn-sm btn-outline-craft rounded-pill">
+                            Voir l'atelier
+                        </a>
+                    </div>
                 {% endif %}
-                <hr>
-                <p>{{ product.description }}</p>
-                <h4 class="text-primary mt-3">{{ product.prixJournalier }} DT / jour</h4>
-                <p class="text-muted">Stock total disponible dans le catalogue : {{ product.stockTotal }}</p>
             </div>
         </div>
-        <a href="{{ path('app_product_index') }}" class="btn btn-outline-secondary">Retour au catalogue</a>
-    </div>
 
-    <div class="col-md-5">
-        <div class="card shadow-sm border-primary">
-            <div class="card-header bg-primary text-white">
-                <h5 class="mb-0">Réserver ce produit / kit</h5>
-            </div>
-            <div class="card-body">
-                <form method="post" action="{{ path('app_product_reserver', {'id': product.id}) }}">
-                    <div class="mb-3">
-                        <label for="date_debut" class="form-label">Date de début</label>
-                        <input type="date" id="date_debut" name="date_debut" class="form-control" required>
+        {# Colonne Réservation & Devis Automatique #}
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg rounded-4 p-4 bg-white sticky-top" style="top: 90px;">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge {{ product.type == 'KIT_ATELIER' ? 'badge-terracotta' : 'badge-sage' }} rounded-pill px-3 py-1">
+                        {{ product.type == 'KIT_ATELIER' ? 'Kit d\'Atelier Créatif' : 'Matériel Événementiel' }}
+                    </span>
+                    {% if product.category %}
+                        <span class="text-muted small">{{ product.category.nom }}</span>
+                    {% endif %}
+                </div>
+
+                <h2 class="fw-bold mb-2">{{ product.nom }}</h2>
+
+                <div class="d-flex align-items-baseline gap-2 mb-3">
+                    <span class="fs-3 fw-bold text-terracotta" id="unit-price" data-price="{{ product.prixJournalier }}">
+                        {{ product.prixJournalier|number_format(2, '.', ' ') }} DT
+                    </span>
+                    <span class="text-muted small">/ jour / unité</span>
+                </div>
+
+                <div class="alert alert-light border small d-flex align-items-center gap-2 mb-4">
+                    <i class="bi bi-box-seam text-sage fs-5"></i>
+                    <div>
+                        Stock total en atelier : <strong>{{ product.stockTotal }} unité(s)</strong><br>
+                        <span class="text-muted">Vérification et confirmation automatiques selon vos dates.</span>
                     </div>
-                    <div class="mb-3">
-                        <label for="date_fin" class="form-label">Date de fin</label>
-                        <input type="date" id="date_fin" name="date_fin" class="form-control" required>
+                </div>
+
+                {% if app.user %}
+                    <form method="post" action="{{ path('app_product_reserve', {'id': product.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('reserve' ~ product.id) }}">
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label for="date_debut" class="form-label small fw-semibold">Date de début</label>
+                                <input type="date" id="date_debut" name="date_debut" class="form-control" min="{{ 'now'|date('Y-m-d') }}" required>
+                            </div>
+                            <div class="col-6">
+                                <label for="date_fin" class="form-label small fw-semibold">Date de fin</label>
+                                <input type="date" id="date_fin" name="date_fin" class="form-control" min="{{ 'now'|date('Y-m-d') }}" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="quantite" class="form-label small fw-semibold">Quantité souhaitée</label>
+                            <input type="number" id="quantite" name="quantite" class="form-control" value="1" min="1" max="{{ product.stockTotal }}" required>
+                        </div>
+
+                        <div class="p-3 bg-sand rounded-3 mb-4">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-muted">Durée estimée :</span>
+                                <span class="fw-semibold" id="est-days">1 jour</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">Total estimé :</span>
+                                <span class="fs-5 fw-bold text-terracotta" id="est-total">{{ product.prixJournalier|number_format(2, '.', ' ') }} DT</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-craft w-100 rounded-pill py-2 fw-semibold shadow-sm">
+                            <i class="bi bi-calendar-check me-1"></i> Vérifier et Réserver maintenant
+                        </button>
+                    </form>
+                {% else %}
+                    <div class="text-center p-4 bg-sand rounded-3">
+                        <p class="small text-muted mb-3">Connectez-vous à votre compte client pour vérifier la disponibilité et réserver cet article.</p>
+                        <a href="{{ path('app_login') }}" class="btn btn-craft rounded-pill px-4">
+                            Se connecter pour réserver
+                        </a>
                     </div>
-                    <div class="mb-3">
-                        <label for="quantite" class="form-label">Quantité souhaitée</label>
-                        <input type="number" id="quantite" name="quantite" class="form-control" value="1" min="1" max="{{ product.stockTotal }}" required>
+                {% endif %}
+
+                {% if is_granted('ROLE_ADMIN') %}
+                    <hr class="my-4">
+                    <div class="d-flex gap-2">
+                        <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn btn-sm btn-outline-secondary rounded-pill flex-grow-1">
+                            <i class="bi bi-pencil me-1"></i> Modifier
+                        </a>
+                        {{ include('product/_delete_form.html.twig') }}
                     </div>
-                    <button type="submit" class="btn btn-success w-100">Vérifier la disponibilité et louer</button>
-                </form>
+                {% endif %}
             </div>
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const startInput = document.getElementById('date_debut');
+    const endInput = document.getElementById('date_fin');
+    const qtyInput = document.getElementById('quantite');
+    const unitPriceEl = document.getElementById('unit-price');
+    const estDaysEl = document.getElementById('est-days');
+    const estTotalEl = document.getElementById('est-total');
+
+    if (!startInput || !endInput || !qtyInput || !unitPriceEl) return;
+
+    const unitPrice = parseFloat(unitPriceEl.dataset.price) || 0;
+
+    function updateEstimate() {
+        const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+        let days = 1;
+
+        if (startInput.value) {
+            endInput.min = startInput.value;
+        }
+
+        if (startInput.value && endInput.value) {
+            const d1 = new Date(startInput.value);
+            const d2 = new Date(endInput.value);
+            const diffTime = d2 - d1;
+            if (diffTime >= 0) {
+                days = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            }
+        }
+
+        const total = unitPrice * qty * days;
+        estDaysEl.textContent = days + (days > 1 ? ' jours' : ' jour');
+        estTotalEl.textContent = total.toFixed(2) + ' DT';
+    }
+
+    startInput.addEventListener('change', updateEstimate);
+    endInput.addEventListener('change', updateEstimate);
+    qtyInput.addEventListener('input', updateEstimate);
+});
+</script>
 {% endblock %}
