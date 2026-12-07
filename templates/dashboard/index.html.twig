@@ -1,0 +1,276 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de Bord Administrateur — CraftEvent{% endblock %}
+
+{% block body %}
+<div class="container py-5 animate-fade-up">
+    {# En-tête du Dashboard #}
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-5">
+        <div>
+            <span class="badge badge-terracotta rounded-pill px-3 py-1 mb-2">Espace Pilotage & Administration</span>
+            <h1 class="fw-bold mb-1">Tableau de Bord CraftEvent</h1>
+            <p class="text-muted mb-0">Vue d'ensemble en temps réel de l'activité, du catalogue et des locations.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ path('app_product_new') }}" class="btn btn-craft rounded-pill px-4 shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i> Ajouter un Produit / Kit
+            </a>
+            <a href="{{ path('app_order_index') }}" class="btn btn-outline-craft rounded-pill px-4">
+                <i class="bi bi-calendar2-check me-1"></i> Gérer les Locations
+            </a>
+        </div>
+    </div>
+
+    {% set count_confirmee = statuts_count.CONFIRMEE|default(0) %}
+    {% set count_attente = statuts_count.EN_ATTENTE|default(0) %}
+    {% set count_terminee = statuts_count.TERMINEE|default(0) %}
+    {% set count_annulee = statuts_count.ANNULEE|default(0) %}
+    {% set orders_total = total_orders|default(0) %}
+    {% set safe_total = orders_total > 0 ? orders_total : 1 %}
+
+    {# 1. Cartes KPIs Principales #}
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100 border-start border-4 border-success">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold d-block">Chiffre d'Affaires</span>
+                        <h3 class="fw-bold mb-0 mt-1 text-success">{{ (chiffre_affaires|default(0))|number_format(2, '.', ' ') }} DT</h3>
+                    </div>
+                    <div class="p-3 rounded-3 bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-cash-coin fs-4"></i>
+                    </div>
+                </div>
+                <span class="small text-muted">Sur les réservations confirmées</span>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold d-block">Total Locations</span>
+                        <h3 class="fw-bold mb-0 mt-1 text-terracotta">{{ orders_total }}</h3>
+                    </div>
+                    <div class="p-3 rounded-3 bg-sand text-terracotta">
+                        <i class="bi bi-bag-check fs-4"></i>
+                    </div>
+                </div>
+                <span class="small text-muted">
+                    <strong>{{ count_confirmee }}</strong> confirmée(s) · <strong>{{ count_attente }}</strong> en attente
+                </span>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold d-block">Catalogue Actif</span>
+                        <h3 class="fw-bold mb-0 mt-1">{{ total_products|default(0) }} articles</h3>
+                    </div>
+                    <div class="p-3 rounded-3 bg-sand text-sage">
+                        <i class="bi bi-box-seam fs-4"></i>
+                    </div>
+                </div>
+                <span class="small text-muted">
+                    <strong>{{ nb_materiel|default(0) }}</strong> matériels · <strong>{{ nb_kits|default(0) }}</strong> kits créatifs
+                </span>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-semibold d-block">Communauté</span>
+                        <h3 class="fw-bold mb-0 mt-1">{{ total_users|default(0) }} membres</h3>
+                    </div>
+                    <div class="p-3 rounded-3 bg-sand text-dark">
+                        <i class="bi bi-people fs-4"></i>
+                    </div>
+                </div>
+                <span class="small text-muted">
+                    <strong>{{ total_artisans|default(0) }}</strong> ateliers · <strong>{{ nb_clients|default(0) }}</strong> clients
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {# 2. Statistiques Détaillées & Alertes Stock #}
+    <div class="row g-4 mb-5">
+        {# Répartition des Locations par Statut #}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold mb-4"><i class="bi bi-bar-chart-line text-terracotta me-2"></i>Répartition des Locations</h5>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-success">Confirmées</span>
+                        <span>{{ count_confirmee }} ({{ ((count_confirmee / safe_total) * 100)|round }}%)</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success js-progress" role="progressbar" data-width="{{ (count_confirmee / safe_total) * 100 }}"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-warning">En attente</span>
+                        <span>{{ count_attente }} ({{ ((count_attente / safe_total) * 100)|round }}%)</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning js-progress" role="progressbar" data-width="{{ (count_attente / safe_total) * 100 }}"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-secondary">Terminées</span>
+                        <span>{{ count_terminee }} ({{ ((count_terminee / safe_total) * 100)|round }}%)</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-secondary js-progress" role="progressbar" data-width="{{ (count_terminee / safe_total) * 100 }}"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-semibold text-danger">Annulées</span>
+                        <span>{{ count_annulee }} ({{ ((count_annulee / safe_total) * 100)|round }}%)</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-danger js-progress" role="progressbar" data-width="{{ (count_annulee / safe_total) * 100 }}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Raccourcis de Gestion & Alertes Stock Faible #}
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                <h5 class="fw-bold mb-3"><i class="bi bi-exclamation-triangle text-warning me-2"></i>Alertes Stock Faible (≤ 2 unités)</h5>
+
+                {% if low_stock_products|default([]) is empty %}
+                    <div class="p-3 bg-sand rounded-3 text-muted small mb-4">
+                        <i class="bi bi-check-circle-fill text-success me-1"></i> Tous les articles du catalogue disposent d'un stock suffisant.
+                    </div>
+                {% else %}
+                    <ul class="list-group list-group-flush mb-4">
+                        {% for item in low_stock_products|slice(0, 4) %}
+                            <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="fw-semibold small d-block">{{ item.nom }}</span>
+                                    <span class="text-muted" style="font-size: 0.78rem;">{{ item.category ? item.category.nom : 'Sans catégorie' }}</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3">
+                                        Stock : {{ item.stockTotal }}
+                                    </span>
+                                    <a href="{{ path('app_product_edit', {'id': item.id}) }}" class="btn btn-sm btn-outline-secondary rounded-pill">
+                                        Réapprovisionner
+                                    </a>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <h6 class="fw-bold small text-uppercase text-muted mb-3">Accès Rapide Administration</h6>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <a href="{{ path('app_category_index') }}" class="btn btn-light border w-100 text-start small py-2">
+                            <i class="bi bi-tags text-terracotta me-2"></i>Catégories ({{ total_categories|default(0) }})
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ path('app_artisan_index') }}" class="btn btn-light border w-100 text-start small py-2">
+                            <i class="bi bi-palette text-sage me-2"></i>Artisans ({{ total_artisans|default(0) }})
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ path('app_user_index') }}" class="btn btn-light border w-100 text-start small py-2">
+                            <i class="bi bi-person-gear text-dark me-2"></i>Utilisateurs ({{ total_users|default(0) }})
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a href="{{ path('app_product_index') }}" class="btn btn-light border w-100 text-start small py-2">
+                            <i class="bi bi-grid text-terracotta me-2"></i>Catalogue ({{ total_products|default(0) }})
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# 3. Tableau des Dernières Locations #}
+    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+        <div class="card-header bg-sand border-0 p-4 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-terracotta me-2"></i>Dernières Locations Enregistrées</h5>
+            <a href="{{ path('app_order_index') }}" class="btn btn-sm btn-outline-craft rounded-pill px-3">Voir tout</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-uppercase text-muted">
+                    <tr>
+                        <th class="ps-4">Référence</th>
+                        <th>Client</th>
+                        <th>Période</th>
+                        <th>Montant Total</th>
+                        <th>Statut</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders|default([]) %}
+                        <tr>
+                            <td class="ps-4 fw-bold text-terracotta">{{ order.reference }}</td>
+                            <td>
+                                {% if order.client %}
+                                    <span class="fw-semibold d-block small">{{ order.client.prenom }} {{ order.client.nom }}</span>
+                                    <span class="text-muted" style="font-size: 0.78rem;">{{ order.client.email }}</span>
+                                {% else %}
+                                    <span class="text-muted small">Client inconnu</span>
+                                {% endif %}
+                            </td>
+                            <td class="small">
+                                Du <strong>{{ order.dateDebut ? order.dateDebut|date('d/m/Y') : '-' }}</strong><br>
+                                au <strong>{{ order.dateFin ? order.dateFin|date('d/m/Y') : '-' }}</strong>
+                            </td>
+                            <td class="fw-bold">{{ (order.montantTotal|default(0))|number_format(2, '.', ' ') }} DT</td>
+                            <td>
+                                {% if order.statut == 'CONFIRMEE' %}
+                                    <span class="badge bg-success rounded-pill px-3">Confirmée</span>
+                                {% elseif order.statut == 'EN_ATTENTE' %}
+                                    <span class="badge bg-warning text-dark rounded-pill px-3">En attente</span>
+                                {% elseif order.statut == 'TERMINEE' %}
+                                    <span class="badge bg-secondary rounded-pill px-3">Terminée</span>
+                                {% else %}
+                                    <span class="badge bg-danger rounded-pill px-3">{{ order.statut }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="{{ path('app_order_show', {'id': order.id}) }}" class="btn btn-sm btn-light border rounded-pill px-3">
+                                    Détails
+                                </a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">Aucune location enregistrée pour le moment.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.js-progress').forEach(function (bar) {
+        bar.style.width = (bar.dataset.width || 0) + '%';
+    });
+});
+</script>
+{% endblock %}

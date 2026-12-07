@@ -66,8 +66,17 @@
             color: var(--craft-terracotta);
         }
 
+        .text-sage {
+            color: var(--craft-sage);
+        }
+
         .badge-sage {
             background-color: var(--craft-sage);
+            color: #fff;
+        }
+
+        .badge-terracotta {
+            background-color: var(--craft-terracotta);
             color: #fff;
         }
 
@@ -133,7 +142,9 @@
                     </li>
                     {% if app.user %}
                         <li class="nav-item">
-                            <a class="nav-link fw-medium" href="{{ path('app_order_index') }}">Mes Locations</a>
+                            <a class="nav-link fw-medium" href="{{ path('app_order_index') }}">
+                                {{ is_granted('ROLE_ADMIN') ? 'Toutes les Locations' : 'Mes Locations' }}
+                            </a>
                         </li>
                     {% endif %}
                     {% if is_granted('ROLE_ADMIN') %}
@@ -141,9 +152,16 @@
                             <a class="nav-link dropdown-toggle fw-semibold text-terracotta" href="#" role="button" data-bs-toggle="dropdown">
                                 Administration
                             </a>
-                            <ul class="dropdown-menu border-0 shadow">
-                                <li><a class="dropdown-item" href="{{ path('app_category_index') }}">Catégories</a></li>
-                                <li><a class="dropdown-item" href="{{ path('app_user_index') }}">Utilisateurs & Rôles</a></li>
+                            <ul class="dropdown-menu border-0 shadow rounded-3">
+                                <li>
+                                    <a class="dropdown-item fw-semibold text-terracotta" href="{{ path('app_admin_dashboard') }}">
+                                        <i class="bi bi-speedometer2 me-2"></i>Tableau de Bord
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ path('app_category_index') }}"><i class="bi bi-tags me-2"></i>Catégories</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_artisan_index') }}"><i class="bi bi-palette me-2"></i>Artisans Partenaires</a></li>
+                                <li><a class="dropdown-item" href="{{ path('app_user_index') }}"><i class="bi bi-people me-2"></i>Utilisateurs & Rôles</a></li>
                             </ul>
                         </li>
                     {% endif %}

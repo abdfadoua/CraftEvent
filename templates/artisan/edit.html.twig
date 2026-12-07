@@ -1,17 +1,19 @@
-{# templates/artisan/new.html.twig #}
 {% extends 'base.html.twig' %}
-{% block title %}Nouvel Artisan — CraftEvent{% endblock %}
+
+{% block title %}Modifier le profil artisan — CraftEvent{% endblock %}
+
 {% block body %}
-<div class="container py-5">
+<div class="container py-5 animate-fade-up">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <div class="card border-0 shadow-lg rounded-4 bg-white overflow-hidden">
-                <div class="card-header bg-sand border-0 p-4">
-                    <h2 class="fw-bold mb-0">Ajouter un Artisan Partenaire</h2>
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5">
+                <div class="mb-4">
+                    <span class="badge badge-terracotta rounded-pill px-3 py-1 mb-2">Espace Artisan</span>
+                    <h2 class="fw-bold mb-1">Modifier mon profil & ma photo</h2>
+                    <p class="text-muted small mb-0">Mettez à jour les informations de votre atelier visibles par les clients.</p>
                 </div>
-                <div class="card-body p-4 p-md-5">
-                    {{ include('artisan/_form.html.twig', {'button_label': 'Créer le profil'}) }}
-                </div>
+
+                {{ include('artisan/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
             </div>
         </div>
     </div>

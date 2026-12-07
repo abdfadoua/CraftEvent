@@ -8,4 +8,9 @@
     {{ include('artisan/_form.html.twig') }}
 
     <a href="{{ path('app_artisan_index') }}">back to list</a>
+    {% if is_granted('ROLE_ADMIN') or (app.user and artisan.user == app.user) %}
+    <a href="{{ path('app_artisan_edit', {'id': artisan.id}) }}" class="btn btn-craft rounded-pill px-4">
+        <i class="bi bi-camera me-1"></i> Modifier mon profil & ma photo
+    </a>
+{% endif %}
 {% endblock %}

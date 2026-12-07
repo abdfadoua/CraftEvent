@@ -137,7 +137,6 @@
                             {% if product.image %}
                                 <img src="{{ asset('uploads/' ~ product.image) }}" class="w-100 h-100 object-fit-cover" alt="{{ product.nom }}">
                             {% else %}
-                                {# Image artistique par défaut si aucune photo n'est encore uploadée #}
                                 <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80" class="w-100 h-100 object-fit-cover" alt="{{ product.nom }}">
                             {% endif %}
                             <span class="badge {{ product.type == 'KIT_ATELIER' ? 'badge-sage' : 'bg-dark' }} position-absolute top-0 start-0 m-3 rounded-pill px-3">
@@ -172,7 +171,7 @@
     </div>
 </section>
 
-{# 4. SECTION NOS ARTISANS PARTENAIRES #}
+{# 4. SECTION NOS ARTISANS PARTENAIRES (Avec photos uploadées) #}
 <section class="container py-5">
     <div class="text-center mb-5">
         <span class="text-terracotta fw-semibold text-uppercase small">Rencontre</span>
@@ -184,9 +183,20 @@
         {% for artisan in artisans %}
             <div class="col-md-4">
                 <div class="card craft-card bg-white text-center p-4 shadow-sm h-100">
-                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80"
-                         class="rounded-circle mx-auto mb-3 object-fit-cover shadow-sm"
-                         style="width: 110px; height: 110px;" alt="{{ artisan.nomEntreprise }}">
+                    {% set artisanPhoto = artisan.photo is defined and artisan.photo
+                        ? artisan.photo
+                        : (artisan.image is defined and artisan.image ? artisan.image : null) %}
+
+                    {% if artisanPhoto %}
+                        <img src="{{ artisanPhoto starts with 'http' ? artisanPhoto : asset('uploads/' ~ artisanPhoto) }}"
+                             class="rounded-circle mx-auto mb-3 object-fit-cover shadow-sm"
+                             style="width: 110px; height: 110px;" alt="{{ artisan.nomEntreprise }}">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=80"
+                             class="rounded-circle mx-auto mb-3 object-fit-cover shadow-sm"
+                             style="width: 110px; height: 110px;" alt="{{ artisan.nomEntreprise }}">
+                    {% endif %}
+
                     <h5 class="fw-bold mb-1">{{ artisan.nomEntreprise }}</h5>
                     <span class="badge bg-sand text-dark rounded-pill px-3 py-1 mx-auto mb-3">{{ artisan.specialite }}</span>
                     <p class="text-muted small">{{ artisan.bio ? artisan.bio|slice(0, 100) ~ '...' : 'Artisan partenaire passionné par la transmission de son savoir-faire.' }}</p>

@@ -1,34 +1,43 @@
 {{ form_start(form) }}
-    <div class="row g-3 mb-3">
+    <div class="row g-3">
         <div class="col-md-6">
-            {{ form_label(form.nomEntreprise, 'Nom de l\'atelier / entreprise', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
-            {{ form_widget(form.nomEntreprise, {'attr': {'class': 'form-control'}}) }}
+            {{ form_row(form.nomEntreprise) }}
         </div>
         <div class="col-md-6">
-            {{ form_label(form.specialite, 'Spécialité artisanale', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
-            {{ form_widget(form.specialite, {'attr': {'class': 'form-control', 'placeholder': 'Ex: Céramique, Macramé, Bois...'}}) }}
+            {{ form_row(form.specialite) }}
+        </div>
+        <div class="col-12">
+            {{ form_row(form.bio) }}
+        </div>
+
+        <div class="col-12">
+            <div class="p-3 bg-sand rounded-3">
+                {% set currentPhoto = artisan.photo is defined and artisan.photo
+                    ? artisan.photo
+                    : (artisan.image is defined and artisan.image ? artisan.image : null) %}
+
+                {% if currentPhoto %}
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="{{ currentPhoto starts with 'http' ? currentPhoto : asset('uploads/' ~ currentPhoto) }}"
+                             alt="{{ artisan.nomEntreprise }}"
+                             class="rounded-circle object-fit-cover shadow-sm"
+                             style="width: 72px; height: 72px;">
+                        <div>
+                            <span class="small fw-semibold d-block">Photo actuelle de l'atelier</span>
+                            <span class="text-muted" style="font-size: 0.8rem;">Sélectionnez une nouvelle image ci-dessous pour la remplacer.</span>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {{ form_row(form.photoFile) }}
+            </div>
         </div>
     </div>
-    <div class="row g-3 mb-3">
-        <div class="col-md-4">
-            {{ form_label(form.ville, 'Ville', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
-            {{ form_widget(form.ville, {'attr': {'class': 'form-control'}}) }}
-        </div>
-        <div class="col-md-4">
-            {{ form_label(form.telephone, 'Téléphone', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
-            {{ form_widget(form.telephone, {'attr': {'class': 'form-control'}}) }}
-        </div>
-        <div class="col-md-4">
-            {{ form_label(form.email, 'E-mail', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
-            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
-        </div>
-    </div>
-    <div class="mb-3">
-        {{ form_label(form.bio, 'Biographie & Savoir-faire', {'label_attr': {'class': 'form-label fw-semibold small'}}) }}
-        {{ form_widget(form.bio, {'attr': {'class': 'form-control', 'rows': 4}}) }}
-    </div>
-    <div class="d-flex justify-content-between pt-3 border-top">
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-craft rounded-pill px-4">
+            <i class="bi bi-check2-circle me-1"></i> {{ button_label|default('Enregistrer') }}
+        </button>
         <a href="{{ path('app_artisan_index') }}" class="btn btn-outline-secondary rounded-pill px-4">Annuler</a>
-        <button class="btn btn-craft rounded-pill px-5 fw-semibold">{{ button_label|default('Enregistrer') }}</button>
     </div>
 {{ form_end(form) }}
